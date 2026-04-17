@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Cami ❤️</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Música -->
+    <audio id="musica" preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Botón música -->
+    <button onclick="reproducirMusica()" class="boton-musica">
+        🎵 Activar música
+    </button>
+
+    <!-- Fondo oscuro -->
+    <div class="overlay"></div>
+
+    <div class="container">
+        <h1 class="titulo">TU PRESENCIA HACE MI VIDA MEJOR ❤️</h1>
+
+        <p id="texto" class="texto"></p>
+
+        <button onclick="abrirCarta()" class="btn">
+            Lo que pienso de Camila 💌
+        </button>
+
+        <!-- Carta -->
+        <div id="carta" class="carta oculto">
+            <p>
+                Camila es una niña muy especial para mi, pero para entender como llego a significar tanto en mi vida, hay que saber como la conoci...
+                A camila la conoci jugando, y al principio normal, porque ni hablabamos, solo por msj nos saludabamos y nos despediamos, pero hubo una temporada
+                en la cual yo no estuve jugando, cuando regrese a jugar camila hablaba ya por microfono con wish, y con el tiempo yo hice lo mismo, al principio todo iba normal
+                hasta que empezamos a hablar por ig, nos hicimos amigos mas unidos, no solo por hablar si no porque es lindo hablar con ella, sufrimos el mismo retraso y nos reimos de lo mismo,
+                dia con dia mi cariño por camila incrementaba, al igual que el cariño con el que nos hablamos, camila con el pasar de los dias la pude conocer mejor y confiar en ella, con nadie me comporto como con ella
+                me aguanta y la aguanto, y no es queja porque no se que haria si un dia nos dejamos de hablar. Para mi camila es una niña berrinchuda, mimada y payasa JAJAJAJ, pero solo con ciertas personas, yo he tenido la fortuna
+                de conocer un poco mas y que confie en mi, me he ganado su amor y sus celos JAJAJAJ.
+                Camila es alguien muy especial para mi, amo hablar con ella, jugar con ella, hacerle drama, enojarme con ella, pedirle perdon, todo es mas bonito con camila, aveces peleamos pero nuestra amistad es mas fuerte
+                y siempre solucionamos nuestras diferencias. Te deseo un feliz cumpleaños mi cami linda, te mando un fuerte abrazo, y recuerda que a mi siempre me vas a importar y te voy a querer hasta que muera, nunca te sientas sola, yo estare apoyandote.
+                Camila es tanto para mi, su presencia ha mejorado mi vida, con nadie tengo la confianza que con ella, ella me ayuda a todoo, el nivel de atencion que me presta es increible, yo aveces no me aguanto y ella si lo hace,
+                es impresionante como logra querer y buscarle lo bueno a todo, lo que mas amo de ella es su humor rotisimo como el mio, conectamos muy bien, no le puede mentir ni ocultar algo sin que se de cuenta, es por eso que camila es tanto para mi, no solo por el bien que me hace
+                si no por la manera en que hace que me sienta, la paz y alegria que me genera es inigualable, todos merecen a alguien commo camila en su vida, pero yo tuve la fortuna de conocerla, y espero seguir siendo su amigo muchos mas años, con mucho cariño para mi cami linda <3
+            </p>
+        </div>
+
+        <!-- GALERÍA -->
+       <div class="galeria">
+    <h2>Tu y yo somos estos <3</h2>
+
+    <div class="carrusel">
+        <button class="prev" onclick="mover(-1)">❮</button>
+
+        <div class="carrusel-contenedor" id="carrusel">
+            <img src="uno.png">
+            <img src="dos.png">
+            <img src="tres.png">
+        </div>
+
+        <button class="next" onclick="mover(1)">❯</button>
+    </div>
+</div>
+    <script>
+        // Texto animado
+        const mensaje = "FELIZ CUMPLEAÑOS CAMI BONITA";
+        let i = 0;
+
+        function escribir() {
+            if (i < mensaje.length) {
+                document.getElementById("texto").innerHTML += mensaje.charAt(i);
+                i++;
+                setTimeout(escribir, 50);
+            }
+        }
+
+        window.onload = escribir;
+
+        // Música
+        function reproducirMusica() {
+            const audio = document.getElementById("musica");
+
+            audio.currentTime = 0;
+
+            audio.play()
+            .then(() => {
+                console.log("Sonando 😎");
+            })
+            .catch(() => {
+                alert("Dale otro click para activar la música 🔊");
+            });
+        }
+
+        // Carta + música
+        function abrirCarta() {
+            document.getElementById("carta").style.display = "block";
+
+            const audio = document.getElementById("musica");
+            audio.currentTime = 0;
+            audio.play();
+        }
+    </script>
+<script>
+let index = 0;
+
+function mover(direccion) {
+    const carrusel = document.getElementById("carrusel");
+    const total = carrusel.children.length;
+
+    index += direccion;
+
+    if (index < 0) index = total - 1;
+    if (index >= total) index = 0;
+
+    carrusel.style.transform = "translateX(" + (-index * 300) + "px)";
+}
+</script>
+<script>
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    const emojis = ["❤️","💖","💕","💘"];
+corazon.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = (Math.random() * 20 + 10) + "px";
+    corazon.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.getElementById("corazones").appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+</body>
+<div id="corazones"></div>
+</html>

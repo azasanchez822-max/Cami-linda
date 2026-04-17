@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    background: url('fondo.jpg') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow-y: auto;
+}
+
+/* Fondo oscuro */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background:pink;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none; 
+}
+
+.container {
+    position: relative;
+    max-width: 600px;
+    text-align: center;
+    padding: 40px;
+    z-index: 2;
+    animation: fadeIn 3s ease;
+}
+
+.titulo {
+    font-size: 2.5em;
+    margin-bottom: 25px;
+    animation: latido 2s infinite;
+}
+
+.texto {
+    font-size: 1.4em;
+    min-height: 60px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    background-color: red;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #ff1e30;
+}
+
+.boton-musica {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background-color:blue;
+    border: none;
+    color: yellow;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Carta */
+.carta {
+    margin-top: 25px;
+    font-size: 1.2em;
+    line-height: 1.6;
+    animation: aparecer 5s ease;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Galería */
+.galeria {
+    margin-top: 35px;
+}
+
+.imagenes {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.imagenes img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.imagenes img:hover {
+    transform: scale(1.15);
+}
+/* Animaciones */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes aparecer {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes latido {
+    0%, 100% {transform: scale(1);}
+    50% {transform: scale(1.05);}
+}
+.carrusel {
+    position: relative;
+    width: 300px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.carrusel-contenedor {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.carrusel-contenedor img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Botones */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    font-size: 20px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+#corazones {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* no bloquea clicks */
+    z-index: 3;
+}
+
+.corazon {
+    position: absolute;
+    color: #ff4e92;
+    font-size: 20px;
+    animation: flotar 5s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
